@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in — Conferra{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside"><div class="eyebrow">WELCOME BACK</div><h1>Your next<br>chapter starts<br><em>here.</em></h1><p>Sign in to continue your conference journey, manage submissions or review research.</p><div class="aside-mark">C<span>.</span></div></div>
+  <div class="auth-panel"><div class="panel-kicker">ACCOUNT ACCESS</div><h2>Sign in</h2><p class="muted">Use your registered email and password.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Email address<input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label>
+      <button class="button button-primary button-full" type="submit">Sign in <span>↗</span></button>
+    </form>
+    <p class="auth-switch">New to the conference? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

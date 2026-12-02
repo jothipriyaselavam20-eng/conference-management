@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Conferra — A better way to bring research together{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> RESEARCH · REVIEW · RECOGNITION</div>
+    <h1>Good ideas<br>deserve a <em>stage.</em></h1>
+    <p class="hero-text">One organised space for research submissions, thoughtful peer review, and conference decisions. From first upload to final recognition.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('auth.register') }}">Join the conference <span>↗</span></a>
+      <a class="button button-quiet" href="{{ url_for('auth.login') }}">Sign in <span>→</span></a>
+    </div>
+    <div class="hero-note"><span class="status-dot"></span> A connected workflow for participants, admins and judges</div>
+  </div>
+  <div class="hero-art">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-card card-back"><span class="art-label">REVIEW STATUS</span><div class="art-bars"><i></i><i></i><i></i><i></i></div><span class="art-small">Peer evaluation</span></div>
+    <div class="art-card card-front"><div class="paper-icon">↗</div><span class="art-label">PAPER SUBMISSION</span><h3>Ideas into<br>impact.</h3><div class="art-rule"></div><div class="art-meta"><span>CMS / 2026</span><span class="art-pill">OPEN</span></div></div>
+    <div class="art-stamp">C<span>•</span></div>
+    <div class="art-caption">A CLEARER WAY TO<br>MOVE RESEARCH FORWARD</div>
+  </div>
+</section>
+<section class="feature-strip">
+  <div><span class="feature-number">01</span><h3>Submit</h3><p>Share your research paper and participant details in one place.</p></div>
+  <div><span class="feature-number">02</span><h3>Verify</h3><p>Administrators check submissions before they enter peer review.</p></div>
+  <div><span class="feature-number">03</span><h3>Evaluate</h3><p>Judges assess papers with scores and written feedback.</p></div>
+  <div><span class="feature-number">04</span><h3>Announce</h3><p>Final decisions are published directly to participants.</p></div>
+</section>
+<section class="bottom-invite"><div><div class="eyebrow">THE CONFERENCE WORKFLOW</div><h2>From submission<br>to <em>selection.</em></h2></div><a class="button button-dark" href="{{ url_for('auth.register') }}">Get started <span>↗</span></a></section>
+{% endblock %}

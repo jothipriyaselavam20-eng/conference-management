@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Submit a paper — Conferra{% endblock %}
+{% block content %}
+<div class="form-page-head"><a class="back-link" href="{{ url_for('main.dashboard') }}">← Back to dashboard</a><div class="eyebrow">NEW RESEARCH SUBMISSION</div><h1>Share your <em>work.</em></h1><p class="muted">Add your paper details and upload the full research paper as a PDF.</p></div>
+<div class="form-card"><form method="post" enctype="multipart/form-data" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Paper title<input name="title" maxlength="220" placeholder="Enter the full title of your research paper" required></label>
+<div class="form-grid"><label>Research subject<select name="subject" required><option value="">Select a subject</option><option>Computer Science</option><option>Data Science & AI</option><option>Information Technology</option><option>Mathematics</option><option>Engineering</option><option>Thermodynamics</option><option>Technology</option><option>Other</option></select></label><label>Submitting as<input value="{{ current_user.name }}" disabled></label></div>
+<label>Abstract<textarea name="abstract" rows="5" placeholder="Briefly describe the problem, approach and key findings (minimum 40 characters)." required></textarea></label>
+<label class="upload-box"><span class="upload-icon">↑</span><strong>Upload your research paper</strong><span class="muted">PDF format · Maximum file size 8 MB</span><input type="file" name="paper_file" accept=".pdf,application/pdf" required><span class="upload-filename" id="file-name">Choose a PDF file</span></label>
+<div class="form-note">By submitting, you confirm that the information provided is accurate and that you have the right to submit this work.</div>
+<button class="button button-primary button-full" type="submit">Submit research paper <span>↗</span></button></form></div>
+<script>document.querySelector('input[type=file]').addEventListener('change',e=>{document.getElementById('file-name').textContent=e.target.files[0]?.name||'Choose a PDF file'});</script>
+{% endblock %}

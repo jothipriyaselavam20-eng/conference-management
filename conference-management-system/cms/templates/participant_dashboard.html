@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Participant dashboard — Conferra{% endblock %}
+{% block content %}
+<div class="dashboard-head"><div><div class="eyebrow">PARTICIPANT WORKSPACE</div><h1>Welcome, <em>{{ current_user.name.split()[0] }}.</em></h1><p class="muted">Keep track of your research submissions and review outcomes.</p></div><a class="button button-primary" href="{{ url_for('main.submit_paper') }}">＋ Submit a paper</a></div>
+<div class="stat-grid three">
+  <div class="stat-card"><span class="stat-label">TOTAL SUBMISSIONS</span><strong>{{ papers|length }}</strong><span class="stat-foot">Your research papers</span></div>
+  <div class="stat-card"><span class="stat-label">UNDER REVIEW</span><strong>{{ papers|selectattr('verification_status','equalto','Verified')|list|length }}</strong><span class="stat-foot">Verified submissions</span></div>
+  <div class="stat-card"><span class="stat-label">RESULTS PUBLISHED</span><strong>{{ papers|selectattr('published')|list|length }}</strong><span class="stat-foot">Final decisions available</span></div>
+</div>
+<div class="section-heading"><div><div class="eyebrow">YOUR RESEARCH</div><h2>My submissions</h2></div><span class="count-chip">{{ papers|length }} TOTAL</span></div>
+{% if papers %}
+<div class="paper-list">
+  {% for paper in papers %}
+  <article class="paper-row">
+    <div class="paper-symbol">PDF</div><div class="paper-main"><div class="paper-code">{{ paper.paper_code }} · {{ paper.subject }}</div><h3>{{ paper.title }}</h3><p>{{ paper.created_at.strftime('%d %b %Y') }} · {{ paper.file_name }}</p></div>
+    <div class="paper-statuses"><span class="status status-{{ paper.verification_status|lower }}">{{ paper.verification_status }}</span>{% if paper.published %}<span class="status status-result">{{ paper.result_status }}</span>{% else %}<span class="status status-muted">Result pending</span>{% endif %}</div>
+    <a class="text-link" href="{{ url_for('main.paper_detail', paper_id=paper.id) }}">View details ↗</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">↗</div><h3>Your first submission starts here.</h3><p>You haven't submitted a paper yet. Upload your research PDF to begin the review process.</p><a class="button button-primary" href="{{ url_for('main.submit_paper') }}">Submit your first paper</a></div>
+{% endif %}
+{% endblock %}

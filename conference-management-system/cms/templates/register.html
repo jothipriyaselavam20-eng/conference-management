@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Create account — Conferra{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside"><div class="eyebrow">PARTICIPANT REGISTRATION</div><h1>Put your<br>research in<br><em>motion.</em></h1><p>Create your participant account to submit a paper and follow its progress through review.</p><div class="aside-mark">C<span>.</span></div></div>
+  <div class="auth-panel"><div class="panel-kicker">GET STARTED</div><h2>Create account</h2><p class="muted">A few details to get your submission journey started.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Full name<input name="name" placeholder="Your full name" required maxlength="120"></label>
+      <label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+      <div class="form-grid"><label>Institution<input name="institution" placeholder="College / organisation"></label><label>Department<input name="department" placeholder="Department"></label></div>
+      <label>Phone number <span class="optional">(optional)</span><input name="phone" placeholder="+91 98765 43210"></label>
+      <label>Password<input type="password" name="password" placeholder="At least 8 characters" minlength="8" required></label>
+      <button class="button button-primary button-full" type="submit">Create participant account <span>↗</span></button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

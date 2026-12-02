@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Evaluate paper — Conferra{% endblock %}
+{% block content %}
+<div class="form-page-head"><a class="back-link" href="{{ url_for('main.dashboard') }}">← Back to review queue</a><div class="eyebrow">PEER EVALUATION / {{ paper.paper_code }}</div><h1>Review the <em>research.</em></h1><p class="muted">Read the submission and record your assessment.</p></div>
+<div class="detail-grid"><section class="detail-card"><div class="eyebrow">PAPER INFORMATION</div><h2>{{ paper.title }}</h2><p class="muted">{{ paper.subject }} · Submitted by {{ paper.participant.name }}</p><h3>Abstract</h3><p class="abstract-text">{{ paper.abstract }}</p><a class="button button-secondary" href="{{ url_for('main.download_paper', paper_id=paper.id) }}">↓ Download paper PDF</a></section>
+<section class="detail-card"><div class="eyebrow">YOUR EVALUATION</div><h2>{% if review %}Update review{% else %}Submit review{% endif %}</h2><form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Score (0–100)<input type="number" name="score" min="0" max="100" value="{{ review.score if review else '' }}" placeholder="e.g. 85" required></label><label>Feedback<textarea name="feedback" rows="7" minlength="10" placeholder="Share the strengths, weaknesses and suggestions for this paper." required>{{ review.feedback if review else '' }}</textarea></label><button class="button button-primary button-full" type="submit">Save evaluation <span>↗</span></button></form></section></div>
+{% endblock %}

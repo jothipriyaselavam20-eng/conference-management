@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard — Conferra{% endblock %}
+{% block content %}
+<div class="dashboard-head"><div><div class="eyebrow">ADMINISTRATION / CONTROL CENTRE</div><h1>Conference <em>overview.</em></h1><p class="muted">Verify submissions, coordinate judges and publish final decisions.</p></div><span class="role-chip">ADMINISTRATOR</span></div>
+<div class="stat-grid four">
+  <div class="stat-card"><span class="stat-label">TOTAL PAPERS</span><strong>{{ stats.total }}</strong><span class="stat-foot">All submissions</span></div>
+  <div class="stat-card"><span class="stat-label">AWAITING VERIFICATION</span><strong>{{ stats.pending }}</strong><span class="stat-foot">Needs your attention</span></div>
+  <div class="stat-card"><span class="stat-label">VERIFIED</span><strong>{{ stats.verified }}</strong><span class="stat-foot">Available for review</span></div>
+  <div class="stat-card"><span class="stat-label">RESULTS PUBLISHED</span><strong>{{ stats.published }}</strong><span class="stat-foot">Decisions announced</span></div>
+</div>
+<div class="section-heading"><div><div class="eyebrow">SUBMISSION PIPELINE</div><h2>Paper management</h2></div><span class="count-chip">{{ papers|length }} RECORDS</span></div>
+{% if papers %}
+<div class="table-wrap"><table><thead><tr><th>SUBMISSION</th><th>PARTICIPANT</th><th>VERIFICATION</th><th>REVIEW</th><th>FINAL RESULT</th><th>ACTIONS</th></tr></thead><tbody>
+{% for paper in papers %}
+<tr><td><a class="table-title" href="{{ url_for('main.paper_detail', paper_id=paper.id) }}">{{ paper.title }}</a><span class="table-sub">{{ paper.paper_code }} · {{ paper.subject }}</span></td><td>{{ paper.participant.name }}<span class="table-sub">{{ paper.participant.email }}</span></td><td><span class="status status-{{ paper.verification_status|lower }}">{{ paper.verification_status }}</span></td><td>{% if paper.average_score is not none %}<strong>{{ paper.average_score }}/100</strong><span class="table-sub">{{ paper.review_count }} review(s)</span>{% else %}<span class="muted">No reviews</span>{% endif %}</td><td>{% if paper.published %}<span class="status status-result">{{ paper.result_status }}</span>{% else %}<span class="status status-muted">Unpublished</span>{% endif %}</td><td class="actions-cell">
+<a class="mini-link" href="{{ url_for('main.paper_detail', paper_id=paper.id) }}">Details</a>
+{% if not paper.published %}
+<form method="post" action="{{ url_for('main.verify_paper', paper_id=paper.id) }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="Verified"><button class="mini-button" type="submit">Verify</button></form>
+<form method="post" action="{{ url_for('main.verify_paper', paper_id=paper.id) }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="Rejected"><button class="mini-button danger" type="submit">Reject</button></form>
+{% endif %}
+{% if paper.verification_status == 'Verified' and not paper.published and paper.review_count > 0 %}
+<form method="post" action="{{ url_for('main.publish_result', paper_id=paper.id) }}" class="publish-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="result" aria-label="Final result"><option value="Selected">Selected</option><option value="Average">Average</option><option value="Rejected">Rejected</option></select><button class="mini-button" type="submit">Publish</button></form>
+{% endif %}
+</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state compact"><h3>No submissions yet</h3><p>Participant papers will appear here when submitted.</p></div>{% endif %}
+<section class="admin-tools">
+  <div class="tool-panel"><div class="eyebrow">REVIEW TEAM</div><h2>Judge accounts</h2><p class="muted">Create accounts for reviewers who will evaluate verified submissions.</p>
+    <form method="post" action="{{ url_for('main.create_judge') }}" class="judge-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Judge name<input name="name" placeholder="Full name" required></label><label>Email<input type="email" name="email" placeholder="judge@example.com" required></label><label>Temporary password<input type="password" name="password" minlength="8" placeholder="At least 8 characters" required></label><button class="button button-primary" type="submit">＋ Create judge</button></form>
+  </div>
+  <div class="tool-panel judge-list"><div class="eyebrow">ACTIVE REVIEWERS</div><h2>{{ judges|length }} judges</h2>{% if judges %}{% for judge in judges %}<div class="judge-item"><span class="avatar">{{ judge.name[:1]|upper }}</span><div><strong>{{ judge.name }}</strong><small>{{ judge.email }}</small></div><span class="status status-verified">ACTIVE</span></div>{% endfor %}{% else %}<p class="muted">No judge accounts created yet.</p>{% endif %}</div>
+</section>
+{% endblock %}

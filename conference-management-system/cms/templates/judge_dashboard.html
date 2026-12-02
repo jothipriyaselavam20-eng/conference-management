@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Judge dashboard — Conferra{% endblock %}
+{% block content %}
+<div class="dashboard-head"><div><div class="eyebrow">JUDGE WORKSPACE</div><h1>Review <em>desk.</em></h1><p class="muted">Evaluate verified submissions and provide constructive feedback.</p></div><span class="role-chip">JUDGE</span></div>
+<div class="stat-grid two"><div class="stat-card"><span class="stat-label">AVAILABLE PAPERS</span><strong>{{ papers|length }}</strong><span class="stat-foot">Verified and awaiting publication</span></div><div class="stat-card"><span class="stat-label">YOUR REVIEWS</span><strong>{{ reviewed_ids|length }}</strong><span class="stat-foot">Evaluations submitted by you</span></div></div>
+<div class="section-heading"><div><div class="eyebrow">PAPERS FOR EVALUATION</div><h2>Review queue</h2></div></div>
+{% if papers %}<div class="paper-list">{% for paper in papers %}<article class="paper-row"><div class="paper-symbol">PDF</div><div class="paper-main"><div class="paper-code">{{ paper.paper_code }} · {{ paper.subject }}</div><h3>{{ paper.title }}</h3><p>Submitted by {{ paper.participant.name }} · {{ paper.created_at.strftime('%d %b %Y') }}</p></div><span class="status {% if paper.id in reviewed_ids %}status-verified{% else %}status-pending{% endif %}">{% if paper.id in reviewed_ids %}Reviewed{% else %}Needs review{% endif %}</span><a class="text-link" href="{{ url_for('main.review_paper', paper_id=paper.id) }}">{% if paper.id in reviewed_ids %}Edit review ↗{% else %}Evaluate ↗{% endif %}</a></article>{% endfor %}</div>{% else %}<div class="empty-state"><div class="empty-icon">✓</div><h3>You're all caught up.</h3><p>There are no verified papers waiting for review right now.</p></div>{% endif %}
+{% endblock %}
